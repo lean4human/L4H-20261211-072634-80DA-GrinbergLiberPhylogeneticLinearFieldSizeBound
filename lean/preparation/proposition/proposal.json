@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T=(V,E)$ be a finite rooted tree with root $r$, and let $X$ be any subset of its leaves. For each edge $e\\in E$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$.",
+      "id": "selected-leaves-and-edges",
+      "lean_fragment": "(X : Type) [Fintype X] [DecidableEq X]\n    (m : ℕ) (descendants : Fin m → Finset X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An equivalent description of the edge data is a finite indexed laminar family of subsets $D_e\\subseteq X$: for every pair of indices $e,f$, either $D_e\\subseteq D_f$, $D_f\\subseteq D_e$, or $D_e\\cap D_f=\\varnothing$. Repeated and empty descendant sets are allowed.",
+      "id": "laminar-edge-encoding",
+      "lean_fragment": "(∀ e f, descendants e ⊆ descendants f ∨ descendants f ⊆ descendants e ∨\n      Disjoint (descendants e) (descendants f))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The order on $\\Gamma$ respects addition. Discrete concavity means\n$$\\phi_e(j-1)-\\phi_e(j)\\le\\phi_e(j)-\\phi_e(j+1)\\qquad(1\\le j<|X(e)|).$$",
+      "id": "score-group-and-concavity",
+      "lean_fragment": "∀ (φ : Fin m → ℕ → Γ),\n      (∀ (e : Fin m) (j : ℕ), 1 ≤ j → j < (descendants e).card →\n        φ e (j - 1) - φ e j ≤ φ e j - φ e (j + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $Y\\subseteq X$ define\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E}\\phi_e(|Y\\cap X(e)|).$$",
+      "id": "edge-score",
+      "lean_fragment": "(s : Finset X) : Γ :=\n  ∑ e : Fin m, φ e ((descendants e ∩ s).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that, for every such choice of data and every field $F$ with $|F|\\ge n$, there exists a single matrix $A$ over $F$ with $n$ rows and columns labeled by $X$",
+      "id": "field-cardinality",
+      "lean_fragment": "(Fintype.card X : ℕ∞) ≤ ENat.card F →\n      ∃ A : Matrix (Fin (Fintype.card X)) X F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a single matrix $A$ over $F$ with $n$ rows and columns labeled by $X$ such that, for every $Y\\subseteq X$ and $k=|Y|$,",
+      "id": "one-matrix-and-prefix",
+      "lean_fragment": "∃ A : Matrix (Fin (Fintype.card X)) X F,\n        ∀ (k : ℕ) (hk : k ≤ Fintype.card X) (s : Finset X), s.card = k →\n          (LinearIndepOn F (fun x (i : Fin k) => A (Fin.castLE hk i) x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\det A_{[k],Y}\\ne 0\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall Z\\subseteq X,\\ |Z|=k\\Longrightarrow\\Psi_\\phi(Y)\\ge\\Psi_\\phi(Z)\\bigr).$$",
+      "id": "nonzero-if-and-only-if-maximal",
+      "lean_fragment": "(LinearIndepOn F (fun x (i : Fin k) => A (Fin.castLE hk i) x)\n            (s : Set X) ↔\n            ∀ a : Finset X, a.card = s.card →\n              phylogeneticScore descendants φ a ≤ phylogeneticScore descendants φ s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c2b2285f9a3e3bc12842d5a7650e1758040170df",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the tree by its indexed descendant sets, retaining repeated sets and empty sets. It captures exactly the ties in each size layer through independence of the selected columns on the initial rows.",
+      "credit": "Darij Grinberg and Benjamin Liber asked this question in the paragraph before Question Six dot Two of their December 2026 preprint. Darij Grinberg gave the earlier ultrametric perimeter result. Gopi, Guruswami and Yekhanin supplied the related coding-theoretic lower bound. The fixed Trureturing dossier and Lean declarations record a refutation with forty-five leaves over the field of order forty-seven.",
+      "motivation": "A rational matrix represents the maximum-scoring leaf sets of a concave phylogenetic function. The question asks whether the field-size threshold already known for ultrametric perimeters suffices for every such function, while representing all size layers with a single matrix.",
+      "statement": "Let $T=(V,E)$ be a finite rooted tree with root $r$, and let $X$ be any subset of its leaves. For each edge $e\\in E$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$. Let $\\Gamma$ be a totally ordered abelian group, and let each edge carry a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For every $Y\\subseteq X$ define\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E}\\phi_e(|Y\\cap X(e)|).$$\nSet $n=|X|$. Is it true that, for every such choice of data and every field $F$ with $|F|\\ge n$, there exists a single matrix $A$ over $F$ with $n$ rows and columns labeled by $X$ such that, for every $Y\\subseteq X$ and $k=|Y|$,\n$$\\det A_{[k],Y}\\ne 0\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall Z\\subseteq X,\\ |Z|=k\\Longrightarrow\\Psi_\\phi(Y)\\ge\\Psi_\\phi(Z)\\bigr).$$\nHere $A_{[k],Y}$ uses the first $k$ rows and precisely the columns labeled by $Y$.",
+      "title": "Does the leaf-count field-size bound suffice for concave phylogenetic maximizers?"
+    },
+    "zh": {
+      "contribution": "形式化用带指标的后代集合族编码有根树，保留重复集合与空集合。它通过前缀行上所选列的线性无关性，刻画每个基数层的全部最大化集合，包括并列者。",
+      "credit": "Darij Grinberg 与 Benjamin Liber 在二〇二六年十二月预印本的问题六点二前一段提出本问。Darij Grinberg 早先给出了超度量周长情形的结果。Gopi、Guruswami 与 Yekhanin 给出了相关的编码理论下界。Trureturing 的固定版本档案和 Lean 声明记录了四十五个叶子在四十七元域上的否证。",
+      "motivation": "对凹性系统发育树得分，有理数域上的一个矩阵可以表示各个基数层的全部最大化集合。本题考察超度量周长情形中已知的域大小门槛能否推广至任意这类得分，并仍由同一个矩阵同时表示所有基数层。",
+      "statement": "设 $T=(V,E)$ 是根为 $r$ 的有限有根树，$X$ 是其叶子集合的任意子集。对每条边 $e\\in E$，令 $X(e)$ 为 $X$ 中从根 $r$ 出发的路径经过 $e$ 的叶子所成的集合。设 $\\Gamma$ 是全序阿贝尔群，每条边赋有离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对任意 $Y\\subseteq X$，定义\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E}\\phi_e(|Y\\cap X(e)|).$$\n令 $n=|X|$。是否对每一组这样的数据及每个满足 $|F|\\ge n$ 的域 $F$，都存在一个以 $X$ 标记列、具有 $n$ 行的 $F$ 上矩阵 $A$，使得对任意 $Y\\subseteq X$ 及 $k=|Y|$，\n$$\\det A_{[k],Y}\\ne 0\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall Z\\subseteq X,\\ |Z|=k\\Longrightarrow\\Psi_\\phi(Y)\\ge\\Psi_\\phi(Z)\\bigr).$$\n其中 $A_{[k],Y}$ 取矩阵的前 $k$ 行与由 $Y$ 标记的全部列。",
+      "title": "域的大小达到选定叶子数，是否足以表示凹性系统发育树函数的最大化集合？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-072634-80DA-GrinbergLiberPhylogeneticLinearFieldSizeBound",
+  "review_scope": {
+    "boundary_cases": "Zero or one descendant gives no concavity comparison. Empty and repeated descendant sets are admitted. The empty minor is one, and the full candidate is alone in its layer. The field cardinality comparison includes equality.",
+    "correspondence": {
+      "conclusion": "One square matrix over the given field has a nonzero initial-row minor at exactly every maximizing subset, at all sizes and with all ties included.",
+      "correspondence": "Each tree gives a finite indexed laminar family. Each such family can be realized by a tree after adjoining unused zero-score edges. For square minors over a field, column independence and nonvanishing are equivalent.",
+      "definitions": "Pages three and four specify descendants, successive edge losses, their sum, cardinality-wise maximizers and initial-row minors. The frozen manuscript explains the finite laminar encoding.",
+      "hypotheses": "The score group has a translation-compatible total order. All edge functions satisfy the weak loss inequality on interior indices, and the field cardinality is at least the number of selected leaves.",
+      "reviewer": "site-review-rk6aK6G3DCl41h8910xqLnO3fpDxCm0hj5MCqNFpkyY",
+      "scope": "The proposition states the suggested leaf-count threshold affirmatively, so its negation answers the exact published question. Question Six dot One concerns directed linkages and Question Six dot Two asks for a general size or characteristic bound.",
+      "source_statement": "Grinberg and Liber explicitly ask on page 32 whether cardinality at least the selected leaf count suffices for a Gaussian elimination representation."
+    },
+    "dependencies": "The target imports Mathlib and defines its score directly. The upstream citation is separate from the frozen target, and the submitted adapter uses the fixed rank-thirty-nine obstruction.",
+    "domains": "Finite edge indices and leaf labels range over arbitrary finite data. Edge score functions are observed only from zero to the size of the descendant set. The field may have any characteristic and may be infinite.",
+    "nonvacuity": "Every valid layer has a maximizer by finiteness. In the recorded obstruction all hypotheses hold for forty-five selected leaves over the field of order forty-seven, and a balanced selection attains the maximum in the layer of size thirty-nine.",
+    "preparer": "site-publication-c2b2285f9a3e3bc12842d5a7650e1758040170df",
+    "reviewer": "site-review-rk6aK6G3DCl41h8910xqLnO3fpDxCm0hj5MCqNFpkyY",
+    "source_sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5",
+    "target_digest": "e9b656410dd1ad1d4f6183a291598cecf41f75b8db4117b8517b437fdc6574f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darij Grinberg",
+      "Benjamin Liber"
+    ],
+    "locator": "Positive Greedoids from Concave Phylogenetic Functions, arXiv:2612.02365v1, Section Six, page 32, the paragraph immediately preceding Question Six dot Two.",
+    "path": "README.md",
+    "prior_credit": "Grinberg and Liber posed the leaf-count field-size suggestion in their December 2026 preprint. Grinberg's earlier theorem handles ultrametric perimeters. The related lower bound of Gopi, Guruswami and Yekhanin supplies a coding-theoretic obstruction. The pinned TrureTuring dossier and Lean declaration give an explicit refutation for three groups of fifteen leaves over the field of order forty-seven. Priority for this specific phylogenetic counterexample has not been established.",
+    "revision": "c2b2285f9a3e3bc12842d5a7650e1758040170df",
+    "sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5"
+  },
+  "source_digest": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5",
+  "sources": {
+    "README.md": {
+      "sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The score of a subset, using the selected-leaf descendant sets of the edges.\nThe edge family is indexed, so different edges can have the same descendant set. -/\ndef phylogeneticScore {X Γ : Type} [DecidableEq X] [AddCommGroup Γ]\n    {m : ℕ} (descendants : Fin m → Finset X) (φ : Fin m → ℕ → Γ)\n    (s : Finset X) : Γ :=\n  ∑ e : Fin m, φ e ((descendants e ∩ s).card)\n\n/-- The leaf-count field-size suggestion of Grinberg and Liber.\nFinite laminar indexed families encode rooted-tree edge descendant sets.\nFor a subset of size k, independence of its columns truncated to k rows\nis equivalent to the corresponding prefix minor being nonzero. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type) [Field F] (Γ : Type) [AddCommGroup Γ] [LinearOrder Γ]\n    [IsOrderedAddMonoid Γ] (X : Type) [Fintype X] [DecidableEq X]\n    (m : ℕ) (descendants : Fin m → Finset X),\n    (∀ e f, descendants e ⊆ descendants f ∨ descendants f ⊆ descendants e ∨\n      Disjoint (descendants e) (descendants f)) →\n    ∀ (φ : Fin m → ℕ → Γ),\n      (∀ (e : Fin m) (j : ℕ), 1 ≤ j → j < (descendants e).card →\n        φ e (j - 1) - φ e j ≤ φ e j - φ e (j + 1)) →\n      (Fintype.card X : ℕ∞) ≤ ENat.card F →\n      ∃ A : Matrix (Fin (Fintype.card X)) X F,\n        ∀ (k : ℕ) (hk : k ≤ Fintype.card X) (s : Finset X), s.card = k →\n          (LinearIndepOn F (fun x (i : Fin k) => A (Fin.castLE hk i) x)\n            (s : Set X) ↔\n            ∀ a : Finset X, a.card = s.card →\n              phylogeneticScore descendants φ a ≤ phylogeneticScore descendants φ s)\n",
+    "state": "preparing",
+    "target_digest": "e9b656410dd1ad1d4f6183a291598cecf41f75b8db4117b8517b437fdc6574f1"
+  },
+  "target_id": "proposition"
+}

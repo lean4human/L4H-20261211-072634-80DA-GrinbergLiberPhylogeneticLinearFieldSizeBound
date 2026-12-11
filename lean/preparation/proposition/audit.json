@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The chosen leaf subset may be proper or empty, and distinct edges can give identical descendant finsets.",
+      "clause": "selected-leaves-and-edges",
+      "conclusion": "The representation uses one column for each selected leaf and computes scores from edge descendant counts on that same ground set.",
+      "definitions": "The finite ground type labels the selected leaves. A tree edge indexes the finset of selected leaves whose root path crosses that edge.",
+      "dependencies": "This part uses Mathlib finite types, finite sets and their operations. The tree is recovered from the indexed family as described in the laminar clause.",
+      "hypotheses": "Finiteness of the tree and of the ground set justifies both the finite edge index and the finite subsets. Decidable equality supplies finset operations on the labels.",
+      "nonvacuity": "A root with two selected leaf children realizes two singleton descendant sets. Empty selections of leaves also occur for the same tree.",
+      "quantifiers": "Every finite rooted tree and every selection of leaves is encoded by a finite ground type and a family indexed by the finitely many edges.",
+      "scope_and_credit": "The finite tree and selected descendant sets are the setup on page three of the original Grinberg and Liber preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty ground set use an unselected root and attach the needed empty-set edges. A singleton ground set and an empty edge index are allowed as well.",
+      "clause": "laminar-edge-encoding",
+      "conclusion": "Attach unselected branches to realize the separate empty sets. Put zero edge scores on added edges so the original indexed sum is exactly the tree score.",
+      "definitions": "Root paths yield nested or disjoint descendant sets. In reverse, arrange distinct nonempty sets by immediate strict inclusion after adding the whole ground set and its singletons.",
+      "dependencies": "The correspondence uses the unique root paths in the paper and the elementary hierarchy construction in the frozen README. Lean uses containment and Disjoint on finsets.",
+      "hypotheses": "The added whole set gives the root hierarchy and the singletons give the selected leaf labels. Put a chain above each hierarchy node to realize the requested multiplicity, including copies of the whole set above its node.",
+      "nonvacuity": "A tree with a unary chain exhibits repeated nonempty descendant sets. Adding an unselected leaf branch exhibits an empty descendant set in the same encoding.",
+      "quantifiers": "The condition applies to all pairs of indices. Every finite edge family is allowed once all these pairwise comparisons hold.",
+      "scope_and_credit": "Laminar families are an equivalent encoding of the original edge data. The source question itself is due to Grinberg and Liber and is framed in terms of trees.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge with zero or one selected descendant has no interior index. At the first interior index, subtraction of one gives zero and entails no truncation mismatch.",
+      "clause": "score-group-and-concavity",
+      "conclusion": "A total natural-number edge function has the same admissible finite restriction. Conversely, any admissible restriction extends by choosing arbitrary values outside the interval, for example zero.",
+      "definitions": "The paper calls the earlier value minus the later value the successive loss. The two losses in the Lean formula use that same subtraction order.",
+      "dependencies": "The target uses the standard ordered additive typeclasses and natural-number indices. Its formulation uses the expanded differences in equation one.",
+      "hypotheses": "The additive commutative group, linear order and ordered additive monoid supply the order compatibility. The two index bounds keep all three arguments in the paper’s finite interval.",
+      "nonvacuity": "Zero edge functions satisfy every condition. Integer edge functions with successive losses increasing from zero to one also occur in the recorded counterexample.",
+      "quantifiers": "The score group is arbitrary. The inequality is checked for every edge and every natural index from one up to but excluding the descendant count.",
+      "scope_and_credit": "The score group and exact weak inequality come from page three of the Grinberg and Liber preprint, where the score group is denoted by a different letter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty descendant sets contribute their value at zero, which may be nonzero. A tree with no edges gives the additive identity by the empty-sum convention.",
+      "clause": "edge-score",
+      "conclusion": "Intersection commutativity identifies the Lean summands with equation two. Indexing preserves multiplicities of edges with the same descendants.",
+      "definitions": "The function phylogeneticScore evaluates the edge function at the cardinality of the intersection of the candidate with that edge’s descendant set.",
+      "dependencies": "The score uses Finset.card, finite intersection and the finite sum in the additive commutative score group.",
+      "hypotheses": "Each intersection count is at most the size of that edge’s descendants. This makes the score independent of the chosen extension outside the original finite domain.",
+      "nonvacuity": "For a tree with two selected leaves, selecting either leaf produces a count of one on its terminal edge and zero on the other.",
+      "quantifiers": "The score is defined for every subset and sums one term for every edge instance in the finite index type.",
+      "scope_and_credit": "This is the original score in equation two. The strictly increasing size-wise transformations of equation three preserve exactly the same maximizing subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero selected leaves the bound is automatically met. For a finite field of exactly the same cardinality as the leaf set the hypothesis holds.",
+      "clause": "field-cardinality",
+      "conclusion": "Every eligible field must supply a representation even at the smallest permitted finite cardinalities. Every infinite field meets the finite threshold.",
+      "definitions": "The cardinality of the selected leaf type is the threshold. The extended natural cardinality of the field represents ordinary finite cardinality or infinity.",
+      "dependencies": "The Lean condition uses Fintype.card, ENat.card and the Field typeclass. It reads as leaf count less than or equal to field size.",
+      "hypotheses": "The bound includes equality and imposes no additional characteristic condition. There is no positivity or order assumption on the field.",
+      "nonvacuity": "A field of order forty-seven meets the threshold for forty-five selected leaves. The hypotheses therefore admit the field used in the recorded refutation.",
+      "quantifiers": "The outer universal binder ranges over fields. Once the particular field and tree data are fixed and the conditions hold, a matrix over that field is required.",
+      "scope_and_credit": "This is the specific suggestion immediately before Question Six dot Two on page 32. The quoted ultrametric theorem motivates the threshold in its own setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty subset uses the empty prefix. The full ground set uses all rows and columns and must be represented by an invertible full matrix when there are selected leaves.",
+      "clause": "one-matrix-and-prefix",
+      "conclusion": "A single square matrix serves every layer. The truncated columns at a candidate subset form the square submatrix tested in the paper.",
+      "definitions": "The matrix has one row per selected leaf in total and columns labelled by the ground type. The order-preserving inclusion of the shorter finite index set takes precisely the first rows.",
+      "dependencies": "The prefix uses Fin.castLE and the column vectors are functions on the prefix row type. Relabelling a finite column set affects at most the determinant sign.",
+      "hypotheses": "The prefix length is at most the total row count and equal to the candidate cardinality. The upper bound follows from this cardinality equality for any candidate subset.",
+      "nonvacuity": "With one selected leaf, the one-entry matrix with entry one serves both size layers. The empty prefix and the full minor are both nonzero.",
+      "quantifiers": "One matrix is chosen after the input data and before the universal binders over prefix length and candidate set.",
+      "scope_and_credit": "The requirement of one matrix for all cardinalities is part of the stalactic representation in Theorem One dot One and is the representation invoked on page 32.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All tied maxima are included. At size zero the empty column family is independent and the empty determinant is one. The full ground set is alone in its layer.",
+      "clause": "nonzero-if-and-only-if-maximal",
+      "conclusion": "The reversed placement of the operands in Lean’s less-than-or-equal comparison is exactly the candidate score being at least the competitor score. Both directions of the equivalence are required.",
+      "definitions": "Linear independence of the indicated columns is equivalent to the nonvanishing determinant of the square submatrix. A bijective enumeration of those columns can be chosen arbitrarily.",
+      "dependencies": "The field determinant criterion for square matrices and the standard finite-set interpretation of LinearIndepOn are sufficient. No sign condition is used for the support.",
+      "hypotheses": "The field and equal row and selected column counts justify the determinant criterion. The equal-cardinality comparison ensures that only subsets in the same layer compete.",
+      "nonvacuity": "Each layer up to the total number of leaves contains a subset, and a finite nonempty set of scores in a total order attains a maximum.",
+      "quantifiers": "For every candidate set, the matrix criterion is equivalent to a comparison against every set of the same cardinality.",
+      "scope_and_credit": "Page four defines these maximizers and gives the minor criterion. Page 32 asks for the same support over the eligible field, where positivity is unnecessary.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6bbf818a25bb52dc6d3e83a751c2271306149e453e8dd049c74aafff0da4205",
+  "repository": "lean4human/L4H-20261211-072634-80DA-GrinbergLiberPhylogeneticLinearFieldSizeBound",
+  "reviewer_operation": "site-review-rk6aK6G3DCl41h8910xqLnO3fpDxCm0hj5MCqNFpkyY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The explicitly worded leaf-count sufficiency question on page 32 invokes Gaussian elimination representation for the maximizing greedoid defined on pages three and four. The clauses cover the underlying finite tree and selected leaves, the indexed descendant family, the ordered score group, discrete concavity and the score, the universal field bound, one matrix shared across every size, and the exact equivalence between minor support and all tied maximizers. The original score has the same layerwise maximizers as its strictly increasing transforms. The source also asks broader and graph-representation questions independently of the stated threshold.",
+  "source_digest": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5",
+  "target_id": "proposition"
+}
