@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-072634-80DA-GrinbergLiberPhylogeneticLinearFieldSizeBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T=(V,E)$ be a finite rooted tree with root $r$, and let $X$ be any subset of its leaves. For each edge $e\\in E$, let $X(e)$ be the set of leaves in $X$ whose path from $r$ traverses $e$. Let $\\Gamma$ be a totally ordered abelian group, and let each edge carry a discretely concave function $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$. For every $Y\\subseteq X$ define\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E}\\phi_e(|Y\\cap X(e)|).$$\nSet $n=|X|$. Is it true that, for every such choice of data and every field $F$ with $|F|\\ge n$, there exists a single matrix $A$ over $F$ with $n$ rows and columns labeled by $X$ such that, for every $Y\\subseteq X$ and $k=|Y|$,\n$$\\det A_{[k],Y}\\ne 0\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall Z\\subseteq X,\\ |Z|=k\\Longrightarrow\\Psi_\\phi(Y)\\ge\\Psi_\\phi(Z)\\bigr).$$\nHere $A_{[k],Y}$ uses the first $k$ rows and precisely the columns labeled by $Y$.",
+          "title": "Does the leaf-count field-size bound suffice for concave phylogenetic maximizers?",
+          "value": "The question tests whether the field-size guarantee for ultrametric perimeters extends to every concave phylogenetic score, with all maximizing layers represented simultaneously by one matrix. It distinguishes the proposed leaf-count threshold from the separate search for a sufficient quantitative field-size or characteristic bound."
+        },
+        "zh": {
+          "statement": "设 $T=(V,E)$ 是根为 $r$ 的有限有根树，$X$ 是其叶子集合的任意子集。对每条边 $e\\in E$，令 $X(e)$ 为 $X$ 中从根 $r$ 出发的路径经过 $e$ 的叶子所成的集合。设 $\\Gamma$ 是全序阿贝尔群，每条边赋有离散凹函数 $\\phi_e\\colon\\{0,\\ldots,|X(e)|\\}\\to\\Gamma$。对任意 $Y\\subseteq X$，定义\n$$\\Psi_\\phi(Y)=\\sum_{e\\in E}\\phi_e(|Y\\cap X(e)|).$$\n令 $n=|X|$。是否对每一组这样的数据及每个满足 $|F|\\ge n$ 的域 $F$，都存在一个以 $X$ 标记列、具有 $n$ 行的 $F$ 上矩阵 $A$，使得对任意 $Y\\subseteq X$ 及 $k=|Y|$，\n$$\\det A_{[k],Y}\\ne 0\\quad\\Longleftrightarrow\\quad\n\\bigl(\\forall Z\\subseteq X,\\ |Z|=k\\Longrightarrow\\Psi_\\phi(Y)\\ge\\Psi_\\phi(Z)\\bigr).$$\n其中 $A_{[k],Y}$ 取矩阵的前 $k$ 行与由 $Y$ 标记的全部列。",
+          "title": "域的大小达到选定叶子数，是否足以表示凹性系统发育树函数的最大化集合？",
+          "value": "本问题检验超度量周长情形的域大小保证能否推广到所有凹性系统发育树得分，并由同一个矩阵同时表示各个基数的全部最大化集合。它将选定叶子数这一具体下界的充分性与寻找一般的域大小或特征充分界限的独立问题区分开来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Darij Grinberg",
+          "Benjamin Liber"
+        ],
+        "locator": "Positive Greedoids from Concave Phylogenetic Functions, arXiv:2612.02365v1, Section Six, page 32, the paragraph immediately preceding Question Six dot Two.",
+        "path": "README.md",
+        "prior_credit": "Grinberg and Liber posed the leaf-count field-size suggestion in their December 2026 preprint. Grinberg's earlier theorem handles ultrametric perimeters. The related lower bound of Gopi, Guruswami and Yekhanin supplies a coding-theoretic obstruction. The pinned TrureTuring dossier and Lean declaration give an explicit refutation for three groups of fifteen leaves over the field of order forty-seven. Priority for this specific phylogenetic counterexample has not been established.",
+        "revision": "c2b2285f9a3e3bc12842d5a7650e1758040170df",
+        "sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5"
+      },
+      "state": "preparing",
+      "target_digest": "e9b656410dd1ad1d4f6183a291598cecf41f75b8db4117b8517b437fdc6574f1"
+    }
+  }
 }
