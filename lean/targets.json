@@ -24,6 +24,30 @@
           "value": "本问题检验超度量周长情形的域大小保证能否推广到所有凹性系统发育树得分，并由同一个矩阵同时表示各个基数的全部最大化集合。它将选定叶子数这一具体下界的充分性与寻找一般的域大小或特征充分界限的独立问题区分开来。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero or one descendant gives no concavity comparison. Empty and repeated descendant sets are admitted. The empty minor is one, and the full candidate is alone in its layer. The field cardinality comparison includes equality.",
+        "correspondence": {
+          "conclusion": "One square matrix over the given field has a nonzero initial-row minor at exactly every maximizing subset, at all sizes and with all ties included.",
+          "correspondence": "Each tree gives a finite indexed laminar family. Each such family can be realized by a tree after adjoining unused zero-score edges. For square minors over a field, column independence and nonvanishing are equivalent.",
+          "definitions": "Pages three and four specify descendants, successive edge losses, their sum, cardinality-wise maximizers and initial-row minors. The frozen manuscript explains the finite laminar encoding.",
+          "hypotheses": "The score group has a translation-compatible total order. All edge functions satisfy the weak loss inequality on interior indices, and the field cardinality is at least the number of selected leaves.",
+          "reviewer": "site-review-rk6aK6G3DCl41h8910xqLnO3fpDxCm0hj5MCqNFpkyY",
+          "scope": "The proposition states the suggested leaf-count threshold affirmatively, so its negation answers the exact published question. Question Six dot One concerns directed linkages and Question Six dot Two asks for a general size or characteristic bound.",
+          "source_statement": "Grinberg and Liber explicitly ask on page 32 whether cardinality at least the selected leaf count suffices for a Gaussian elimination representation."
+        },
+        "dependencies": "The target imports Mathlib and defines its score directly. The upstream citation is separate from the frozen target, and the submitted adapter uses the fixed rank-thirty-nine obstruction.",
+        "domains": "Finite edge indices and leaf labels range over arbitrary finite data. Edge score functions are observed only from zero to the size of the descendant set. The field may have any characteristic and may be infinite.",
+        "evidence": {
+          "audit_sha256": "77cc4c27857ce4f0cdfacf4ccb0c041e202ec252f67c965e02269b566aca9189",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6bbf818a25bb52dc6d3e83a751c2271306149e453e8dd049c74aafff0da4205"
+        },
+        "nonvacuity": "Every valid layer has a maximizer by finiteness. In the recorded obstruction all hypotheses hold for forty-five selected leaves over the field of order forty-seven, and a balanced selection attains the maximum in the layer of size thirty-nine.",
+        "preparer": "site-publication-c2b2285f9a3e3bc12842d5a7650e1758040170df",
+        "reviewer": "site-review-rk6aK6G3DCl41h8910xqLnO3fpDxCm0hj5MCqNFpkyY",
+        "source_sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5",
+        "target_digest": "e9b656410dd1ad1d4f6183a291598cecf41f75b8db4117b8517b437fdc6574f1"
+      },
       "source": {
         "authors": [
           "Darij Grinberg",
@@ -35,7 +59,7 @@
         "revision": "c2b2285f9a3e3bc12842d5a7650e1758040170df",
         "sha256": "f6ae5bb56e87a6b48e2b820c30ef60217f62f9640d7a4a9294b48008b41cb8f5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9b656410dd1ad1d4f6183a291598cecf41f75b8db4117b8517b437fdc6574f1"
     }
   }
